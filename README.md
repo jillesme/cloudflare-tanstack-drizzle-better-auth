@@ -1,5 +1,21 @@
 Welcome to your new TanStack app! 
 
+## Cloudflare Steps
+
+This repository requires D1 for the database and Drizzle as the ORM. Create one yourself using:
+
+```
+npx wrangler d1 create tanstack-start-better-auth-db
+# or 
+pnpm dlx wrangler d1 create tanstack-start-better-auth-db
+```
+
+Follow the instructions and name the final binding D1_DATABASE, if you rename it differently, make sure to run
+`cf-typegen` and update the code.
+
+Make sure to add the migrations folder to the new binding: (./drizzle/migrations)
+
+
 # Getting Started
 
 To run this application:

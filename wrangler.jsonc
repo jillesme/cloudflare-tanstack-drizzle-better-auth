@@ -12,7 +12,15 @@
 	"main": "@tanstack/react-start/server-entry",
 	"observability": {
 		"enabled": true
-	}
+	},
+	"d1_databases": [
+		{
+			"binding": "D1_DATABASE",
+			"database_name": "tanstack-start-better-auth-db",
+			"database_id": "82df3797-9c4a-4349-966d-5b28d6ff6a99",
+			"migrations_dir": "./drizzle/migrations"
+		}
+	]
 	/**
 	 * Smart Placement
 	 * Docs: https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
