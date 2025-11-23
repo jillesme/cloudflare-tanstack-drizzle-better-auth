@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import {
   Zap,
   Server,
@@ -7,10 +7,13 @@ import {
   Waves,
   Sparkles,
 } from 'lucide-react'
+import { authClient } from '@/lib/auth-client'
 
 export const Route = createFileRoute('/')({ component: App })
 
 function App() {
+  const { data: session } = authClient.useSession()
+
   const features = [
     {
       icon: <Zap className="w-12 h-12 text-cyan-400" />,
@@ -85,6 +88,28 @@ function App() {
             >
               Documentation
             </a>
+            {session ? (
+              <div className="flex flex-col items-center gap-3">
+                <p className="text-xl text-gray-300">
+                  Hello, <span className="text-cyan-400">{session.user.email}</span>!
+                </p>
+                <button
+                  onClick={async () => {
+                    await authClient.signOut()
+                  }}
+                  className="px-6 py-2 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg transition-colors"
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <Link
+                to="/login"
+                className="px-8 py-3 bg-cyan-500 hover:bg-cyan-600 text-white font-semibold rounded-lg transition-colors shadow-lg shadow-cyan-500/50"
+              >
+                Login
+              </Link>
+            )}
             <p className="text-gray-400 text-sm mt-2">
               Begin your TanStack Start journey by editing{' '}
               <code className="px-2 py-1 bg-slate-700 rounded text-cyan-400">
