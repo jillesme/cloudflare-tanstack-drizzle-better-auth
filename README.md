@@ -15,6 +15,14 @@ Follow the instructions and name the final binding D1_DATABASE, if you rename it
 
 Make sure to add the migrations folder to the new binding: (./drizzle/migrations)
 
+Then run the migrations (we created the latest better-auth migrations already for you)
+
+```
+npx wrangler d1 migrations apply tanstack-start-better-auth-db
+# optional run it remote as well so you don't forget before deploy
+npx wrangler d1 migrations apply tanstack-start-better-auth-db --remote
+```
+
 
 # Getting Started
 
